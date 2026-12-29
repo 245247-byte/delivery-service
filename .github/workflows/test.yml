@@ -1,0 +1,24 @@
+name: Run Python Tests
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install coverage
+
+      - name: Run tests with coverage
+        run: |
+          coverage run --source=fee -m unittest test_fee.py
+          coverage report -m
